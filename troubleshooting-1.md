@@ -1,6 +1,6 @@
 # Identification du problème
-Lorque qu'on ping du post de direction vers www.google.com, nous ne recevons aucune réponse du résolveur :
-                 ping: google.com: Temporary failure in name resolution
+Lorsque que l'on ping du post de direction vers www.google.com, nous ne recevons aucune réponse du résolveur :  
+**_ping: google.com: Temporary failure in name resolution_**
 
 # Collecte des symptômes
 Quels outils d'investigation sont intéressants dans cette situation ? Pour chacun d'eux : 
