@@ -1,5 +1,6 @@
 # Identification du problème
-Expliquez, du point de vue de l'utilisateur, ce qui ne marche pas dans l'infrastructure.  Utilisez pour cela les outils utilisateurs (ping, links, mutt, ...) et montrez les outputs obtenus.  
+Lorque qu'on ping du post de direction vers www.google.com, nous ne recevons aucune réponse du résolveur :
+                 ping: google.com: Temporary failure in name resolution
 
 # Collecte des symptômes
 Quels outils d'investigation sont intéressants dans cette situation ? Pour chacun d'eux : 
