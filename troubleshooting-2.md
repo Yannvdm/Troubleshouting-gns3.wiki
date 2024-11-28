@@ -9,6 +9,8 @@ Si l'on analyse la trace wiresharck, celle-ci montre que lorsque le poste de dir
 ![image](https://github.com/user-attachments/assets/9ea72820-fc39-4ff9-8c32-5e0433d69b9b)
 
 Après avoir fait un `named-checkconf` nous pouvons voir où se situe l'erreur dans le fichier, il s'avère qu'il manque le paramètre `forwards only;` dans chacune des zones
+![image](https://github.com/user-attachments/assets/8aead1aa-9701-4883-8c91-4d3bca2ddd60)
+
 ```
 zone "woodytoys.lab" IN {
 	type forward;
