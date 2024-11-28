@@ -4,7 +4,7 @@ Lorsque l'on tente de faire un ping vers www.google.com, tout fonctionne correct
 ![image](https://github.com/user-attachments/assets/0766c3d2-cbac-419c-a406-3b328098b655)
 
 
-Si l'on analyse la trace wiresharck, celle-ci montre que lorsque le poste de direction 192.168.0.10 effectue une requête DNS au résolveur, celui ci répond que woodytoys.lab n'exsite pas, il n'a donc pas connaissance de la zone
+Si l'on analyse la trace wireshark prise au lien du pc direction, celle-ci montre que lorsque le poste de direction 192.168.0.10 effectue une requête DNS au résolveur, celui ci répond que woodytoys.lab n'exsite pas, il n'a donc pas connaissance de la zone
 
 ![image](https://github.com/user-attachments/assets/9ea72820-fc39-4ff9-8c32-5e0433d69b9b)
 
