@@ -1,5 +1,6 @@
 # Identification du problème
 Lorsque l'on tente de faire un ping vers www.google.com, tout fonctionne correctement mais lorsque l'on fait la meme chose pour woodytoys.lab, la zone est inatteignable 
+
 ![image](https://github.com/user-attachments/assets/0766c3d2-cbac-419c-a406-3b328098b655)
 
 
