@@ -53,7 +53,19 @@ Il faut aussi modifier modifier le `allow-query` en ajoutant à l'adresse 127.0.
 
 Corriger le fichier `named.conf` avec les données correctes
 
-![image](https://github.com/user-attachments/assets/f8a49c52-92ae-4749-93be-6e3f8e456c20)
+`options {
+        directory "/var/cache/bind";
+        allow-recursion {
+	none;
+        };
+	recursion no;
+        // Configure the IPs to listen on here.
+        listen-on { any; };
+        listen-on-v6 { none; };
+        pid-file "/var/run/named/named.pid";
+        allow-transfer { none; };
+	allow-query {127.0.0.1/32; 192.168.0.0/24;};
+};`
 
 Et le problème est corrigé
 
