@@ -11,6 +11,17 @@ En regardant la trace wireshark située au lien du pc direction, on peut y voir 
 
 # Description du problème 
 
+En allant dans le fichier `named.conf` on peut voir que les zones n'ont pas été configurées 
 
-# Proposition de solution 
+![image](https://github.com/user-attachments/assets/0e916bc1-d436-45bd-8871-cb2d27b18f6e)
 
+
+# Proposition de solution
+
+En réinsérant les zones correctement, le problème est résolu 
+
+![image](https://github.com/user-attachments/assets/5088e99b-64a2-4e1c-a45b-5105d042a79c)
+
+![image](https://github.com/user-attachments/assets/1324cce5-f8ff-4115-8bda-265fa131a27d)
+
+![image](https://github.com/user-attachments/assets/0e67a3ce-6b86-4afb-b670-b61ab686578e)
