@@ -8,7 +8,7 @@ Lorsque que l'on ping du post de direction vers www.google.com, nous ne recevons
 Trace wireshark entre le switch et le résolveur
 ![image](https://github.com/user-attachments/assets/b4780d22-9745-4457-89ee-60262a00b11b)
 
-On peut y voir que le résolveur `192.168.0.2` **refuse **la requête DNS du client `192.168.0.11` ce qui indique un problème sur le résolveur même
+On peut y voir que le résolveur `192.168.0.2` **refuse** la requête DNS du client `192.168.0.11` ce qui indique un problème sur le résolveur même
 
 
 # Description du problème 
