@@ -42,7 +42,7 @@ On peut en déduire qu'il y a un erreur dans la configuration du SOA
 
 On peut observer dans le fichier `named.conf` du SOA que le `listen-on` n'est configuré que en loopback, il n'écoute donc pas les requêtes extérieures
 Il y a aussi un problème au niveau
-Il faut aussi modifier modifier le `allow-query` en enlevant l'adresse 127.0.0.1 qui créer des perturbations
+Il faut aussi modifier modifier le `allow-query` en ajoutant à l'adresse 127.0.0.1 le /32 qui sinon créer des perturbations
 
 
 ![image](https://github.com/user-attachments/assets/f13a6f3d-8e76-48eb-989c-c87a023ca640)
