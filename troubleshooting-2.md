@@ -35,7 +35,7 @@ Sur la trace wireshark nous avons une erreur différente, il est marqué sur la 
 
 ![image](https://github.com/user-attachments/assets/7880d3bc-fe23-4f91-ba99-27e7544e781d)
 
-J'effectue depuis le poste de direction un dig vers le SOA pour vérifier l'état de celui-ci, les requêtes se font refuser, donc le serveur fonctionne mais quelque chose ne va pas dans la configuration
+On effectue alors depuis le poste de direction un dig vers le SOA pour vérifier l'état de celui-ci, les requêtes se font refuser, donc le serveur fonctionne mais quelque chose ne va pas dans la configuration
 ![image](https://github.com/user-attachments/assets/e351d412-223e-46be-bf74-1e212a8922de)
 
 Pour voir quel est le problème plus précisément, je fais un netstat -lntpu sur la console SOA
@@ -43,7 +43,7 @@ Pour voir quel est le problème plus précisément, je fais un netstat -lntpu su
 
 On peut y voir que le SOA n'écoute que sa loopback 127.0.0.1, on peut en déduire qu'il y a un erreur dans la configuration du SOA sur les listen ports
 
-Je test un dig directement sur le SOA avec son adresse loopback pour confirmer que celle-ci fonctionne correctement
+Nous testons un dig directement sur le SOA avec son adresse loopback pour confirmer que celle-ci fonctionne correctement
 ```
 root@soa:/# dig @127.0.0.1 www.woodytoys.lab
 
