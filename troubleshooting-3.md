@@ -3,7 +3,7 @@ Lorsque l'on effectue un ping sur woodytoys.lab, on recoit la réponse `ping: wo
 
 # Collecte des symptômes
 
-En regardant la trace wireshark située au lien du pc direction, on peut y voir que le résolveur renvoie comme information qu'il ne connait pas la zone woodytoys.lab, il y a donc une erreur de configuration dans le fichier named
+En regardant la trace wireshark située au lien du pc direction, on peut y voir que le résolveur renvoie comme information qu'il ne connait pas la zone woodytoys.lab
 
 ![image](https://github.com/user-attachments/assets/e4d62312-422f-472c-8394-35602b47a99e)
 
@@ -15,7 +15,7 @@ Nous avons une réponse sans erreur ce qui veut dire que le SOA fonctionne norma
 
 
 # Description du problème 
-
+Grace à la trace wireshark qui nous dit que le résolveur ne connait pas `www.woodytoys.lab`, on sait qu'il y a donc une erreur ou un oubli de configuration dans le fichier named du résolveur.
 En allant dans le fichier `named.conf` on peut voir que les zones n'ont pas été configurées 
 
 ![image](https://github.com/user-attachments/assets/0e916bc1-d436-45bd-8871-cb2d27b18f6e)
