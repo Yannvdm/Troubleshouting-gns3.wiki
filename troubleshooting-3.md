@@ -8,6 +8,7 @@ En regardant la trace wireshark située au lien du pc direction, on peut y voir 
 ![image](https://github.com/user-attachments/assets/e4d62312-422f-472c-8394-35602b47a99e)
 
 Pour vérifier qu'il n'y ai pas de problème au niveau du SOA, je fais un dig depuis le poste de direction vers le SOA
+
 ![image](https://github.com/user-attachments/assets/aec80f2e-9b9b-46e6-ac68-6dccb4c3083d)
 
 Nous avons une réponse sans erreur ce qui veut dire que le SOA fonctionne normalement et est en connaissance de `www.woodytoys.lab`, ce qui nous indique que le résolveur est probablement la cause du problème
