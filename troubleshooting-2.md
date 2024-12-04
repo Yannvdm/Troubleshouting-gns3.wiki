@@ -35,8 +35,41 @@ Sur la trace wireshark nous avons une erreur différente, il est marqué sur la 
 
 ![image](https://github.com/user-attachments/assets/7880d3bc-fe23-4f91-ba99-27e7544e781d)
 
-On peut en déduire qu'il y a un erreur dans la configuration du SOA
+J'effectue depuis le poste de direction un dig vers le SOA pour vérifier l'état de celui-ci, les requêtes se font refuser, donc le serveur fonctionne mais quelque chose ne va pas dans la configuration
+![image](https://github.com/user-attachments/assets/e351d412-223e-46be-bf74-1e212a8922de)
 
+Pour voir quel est le problème plus précisément, je fais un netstat -lntpu sur la console SOA
+![image](https://github.com/user-attachments/assets/e3c145fb-b719-41f3-a402-2771265549cc)
+
+On peut y voir que le SOA n'écoute que sa loopback 127.0.0.1, on peut en déduire qu'il y a un erreur dans la configuration du SOA sur les listen ports
+
+Je test un dig directement sur le SOA avec son adresse loopback pour confirmer que celle-ci fonctionne correctement
+```
+root@soa:/# dig @127.0.0.1 www.woodytoys.lab
+
+; <<>> DiG 9.18.28-0ubuntu0.20.04.1-Ubuntu <<>> @127.0.0.1 www.woodytoys.lab
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60676
+;; flags: qr aa rd; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: e77407215f0064ee01000000675074a74ec3d557c8b6122d (good)
+;; QUESTION SECTION:
+;www.woodytoys.lab.		IN	A
+
+;; ANSWER SECTION:
+www.woodytoys.lab.	86400	IN	A	192.168.0.4
+
+;; Query time: 0 msec
+;; SERVER: 127.0.0.1#53(127.0.0.1) (UDP)
+;; WHEN: Wed Dec 04 15:26:31 UTC 2024
+;; MSG SIZE  rcvd: 90
+```
+On voit qu'avec cette adresse le dig nous répond sans erreur ce qui nous prouve que le listen-on est mal configuré
 
 # Description du problème 
 
@@ -52,8 +85,8 @@ Il faut aussi modifier modifier le `allow-query` en ajoutant à l'adresse 127.0.
 # Proposition de solution 
 
 Corriger le fichier `named.conf` avec les données correctes
-
-`options {
+```
+options {
         directory "/var/cache/bind";
         allow-recursion {
 	none;
@@ -65,7 +98,8 @@ Corriger le fichier `named.conf` avec les données correctes
         pid-file "/var/run/named/named.pid";
         allow-transfer { none; };
 	allow-query {127.0.0.1/32; 192.168.0.0/24;};
-};`
+};
+```
 
 Et le problème est corrigé
 
